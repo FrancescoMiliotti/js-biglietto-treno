@@ -8,7 +8,7 @@ const prezzoKm = 0.21
 
 const inputKm = prompt("Quanti Km vuoi Percorrere oggi?");
 const inputEtaPasseggero = prompt("Età Passeggero?");
-let costoBiglietto
+let costoBiglietto = null;
 
 console.log("km", inputKm, "eta", inputEtaPasseggero);
 
@@ -23,6 +23,7 @@ const etaPasseggero = parseInt(inputEtaPasseggero);
 
 if (etaPasseggero < 18) {
     costoBiglietto = ((Km * prezzoKm) * (100 - 20) / 100);
+    
 
 } else if (etaPasseggero > 65) {
     costoBiglietto = ((Km * prezzoKm) * (100 - 40) / 100);
@@ -31,13 +32,17 @@ if (etaPasseggero < 18) {
     costoBiglietto = Km * prezzoKm;
 }
 
+
+
 //Risultato in console
 
-console.log("Costo Biglietto", costoBiglietto);
 
 
-// faccio comparire il risultato in pagina
+console.log("Costo Biglietto", costoBiglietto.toFixed(2));
+
+
+// Faccio comparire il risultato in pagina
 
 document.getElementById("km").innerHTML = Km;
 document.getElementById("eta").innerHTML = etaPasseggero;
-document.getElementById("prezzoFinale").innerHTML = costoBiglietto;
+document.getElementById("prezzoFinale").innerHTML = costoBiglietto.toFixed(2);
